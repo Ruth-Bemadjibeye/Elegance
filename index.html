@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisans du Sahel - Boutique en ligne</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8; /* Un beige très clair, couleur sable */
+        }
+        .text-brand-dark { color: #2D2A26; } /* Brun foncé pour le texte principal */
+        .text-brand-accent { color: #D97706; } /* Ocre / Ambre pour les accents */
+        .bg-brand-accent { background-color: #D97706; }
+        .hover\:bg-brand-accent-dark:hover { background-color: #B45309; }
+        .border-brand-accent { border-color: #D97706; }
+        .ring-brand-accent:focus { ring-color: #D97706; }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: #DC2626;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            transition: transform 0.2s ease-in-out;
+        }
+        .cart-count.updated {
+            transform: scale(1.2);
+        }
+        .modal {
+            display: none; /* Caché par défaut */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 24px;
+            border: 1px solid #888;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 8px;
+        }
+        /* Style pour le menu mobile */
+        .mobile-menu {
+            display: none;
+        }
+        /* Style pour le bouton WhatsApp */
+        .whatsapp-fab {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.25);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+        .whatsapp-fab:hover {
+            transform: scale(1.1);
+        }
+        .whatsapp-icon {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+    </style>
+</head>
+<body class="text-brand-dark">
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-brand-dark">Artisans du <span class="text-brand-accent">Sahel</span></a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="hover:text-brand-accent transition-colors">Accueil</a>
+                <a href="#products" class="hover:text-brand-accent transition-colors">Boutique</a>
+                <a href="#about" class="hover:text-brand-accent transition-colors">Notre Histoire</a>
+                <a href="#contact" class="hover:text-brand-accent transition-colors">Contact</a>
+            </div>
+            <div class="flex items-center">
+                <button id="cart-button" class="relative mr-4">
+                    <i data-lucide="shopping-cart" class="text-brand-dark"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+                <button id="mobile-menu-button" class="md:hidden">
+                    <i data-lucide="menu" class="text-brand-dark"></i>
+                </button>
+            </div>
+        </nav>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="mobile-menu md:hidden bg-white border-t">
+            <a href="#" class="block px-6 py-3 text-sm hover:bg-gray-100">Accueil</a>
+            <a href="#products" class="block px-6 py-3 text-sm hover:bg-gray-100">Boutique</a>
+            <a href="#about" class="block px-6 py-3 text-sm hover:bg-gray-100">Notre Histoire</a>
+            <a href="#contact" class="block px-6 py-3 text-sm hover:bg-gray-100">Contact</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="bg-white">
+            <div class="container mx-auto px-6 py-16 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-brand-dark leading-tight">L'Élégance Tchadienne, <br class="hidden md:block"/> Façonnée à la Main</h1>
+                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Découvrez des trésors uniques, créés par les artisans de la région de Moundou et du Sahel.</p>
+                <a href="#products" class="mt-8 inline-block bg-brand-accent text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-brand-accent-dark transition-all transform hover:scale-105">Explorer la collection</a>
+            </div>
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section id="products" class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-10">Nos Créations Populaires</h2>
+                <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Les produits seront injectés ici par JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="bg-white py-16">
+            <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://placehold.co/600x400/D97706/FFFFFF?text=Atelier+d'Artisan" alt="Atelier d'artisanat" class="rounded-lg shadow-xl w-full">
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold mb-4">Notre Histoire</h2>
+                    <p class="text-gray-600 mb-4">
+                        "Artisans du Sahel" est né d'une passion pour le savoir-faire ancestral du Tchad. Notre mission est de célébrer et de préserver les techniques traditionnelles tout en offrant des débouchés économiques durables aux artisans de Moundou et des environs.
+                    </p>
+                    <p class="text-gray-600">
+                        Chaque pièce que vous achetez est plus qu'un simple objet : c'est un fragment d'histoire, un soutien à une communauté et la promesse d'un artisanat vivant et prospère.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT / NEWSLETTER SECTION -->
+        <section id="contact" class="py-16">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-4">Restons Connectés</h2>
+                <p class="text-gray-600 mb-8 max-w-xl mx-auto">Inscrivez-vous à notre newsletter pour recevoir nos nouveautés et des offres exclusives directement dans votre boîte mail.</p>
+                <form id="newsletter-form" class="max-w-md mx-auto flex">
+                    <input type="email" id="email-input" placeholder="Votre adresse e-mail" class="w-full px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none ring-brand-accent" required>
+                    <button type="submit" class="bg-brand-accent text-white font-bold py-2 px-6 rounded-r-lg hover:bg-brand-accent-dark transition-colors">S'inscrire</button>
+                </form>
+                <p id="form-message" class="mt-4 text-sm"></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-dark text-white">
+        <div class="container mx-auto px-6 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="text-lg font-bold">Artisans du Sahel</h3>
+                    <p class="mt-2 text-sm text-gray-400">Promouvoir l'artisanat tchadien.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold">Liens Rapides</h3>
+                    <ul class="mt-2 space-y-1 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Livraison & Retours</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contactez-nous</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold">Suivez-nous</h3>
+                    <div class="flex justify-center md:justify-start space-x-4 mt-2">
+                        <a href="#"><i data-lucide="facebook" class="text-gray-400 hover:text-white"></i></a>
+                        <a href="#"><i data-lucide="instagram" class="text-gray-400 hover:text-white"></i></a>
+                        <a href="#"><i data-lucide="twitter" class="text-gray-400 hover:text-white"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-4 border-t border-gray-700 text-center text-sm text-gray-500">
+                <p>&copy; 2025 Artisans du Sahel. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- MODAL PANIER -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Votre Panier</h2>
+                <button id="close-modal-button" class="text-2xl font-bold">&times;</button>
+            </div>
+            <div id="cart-items" class="mb-6">
+                <!-- Les articles du panier seront injectés ici -->
+                <p class="text-gray-500">Votre panier est vide.</p>
+            </div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between font-bold text-lg mb-4">
+                    <span>Total:</span>
+                    <span id="cart-total">0 F CFA</span>
+                </div>
+                <button class="w-full bg-brand-accent text-white font-bold py-3 px-4 rounded-lg hover:bg-brand-accent-dark transition-colors">Passer la commande</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOUTON FLOTTANT WHATSAPP -->
+    <a href="https://wa.me/23566189539" target="_blank" class="whatsapp-fab" aria-label="Contacter sur WhatsApp">
+        <svg viewBox="0 0 32 32" class="whatsapp-icon">
+            <path d=" M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.546-.87-1.447-1.155-1.447-.285 0-.683.008-.87.008-.187 0-.376-.045-.595-.147-.272-.125-.37-.183-.51-.233-.29-.098-.63-.196-1.125-.196-.584 0-1.18.22-1.595.683-.416.463-1.045 1.447-1.045 2.915 0 1.468.99 2.828 1.155 3.016.165.188 2.05 3.2 5.076 4.487.709.306 1.262.488 1.694.625.712.227 1.36.195 1.87-.118.572-.355 1.807-2.242 2.11-2.82.302-.578.302-1.09.21-1.213-.092-.123-.372-.195-.683-.195z" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            const products = [
+                { id: 1, name: 'Sac Touareg en Cuir', price: 25000, image: 'https://placehold.co/400x400/E1C16E/2D2A26?text=Sac+Touareg' },
+                { id: 2, name: 'Collier en Perles du Kanem', price: 12000, image: 'https://placehold.co/400x400/A87C4F/FFFFFF?text=Collier' },
+                { id: 3, name: 'Boubou brodé du Logone', price: 45000, image: 'https://placehold.co/400x400/8B4513/FFFFFF?text=Boubou' },
+                { id: 4, name: 'Sandales en cuir de N\'Djamena', price: 18000, image: 'https://placehold.co/400x400/CD853F/2D2A26?text=Sandales' }
+            ];
+
+            const productList = document.getElementById('product-list');
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">${product.name}</h3>
+                        <p class="text-brand-accent font-semibold mb-4">${product.price.toLocaleString('fr-FR')} F CFA</p>
+                        <button data-product-id="${product.id}" class="add-to-cart w-full bg-brand-dark text-white py-2 px-4 rounded-lg hover:bg-gray-700 transition-colors">Ajouter au panier</button>
+                    </div>
+                `;
+                productList.appendChild(productCard);
+            });
+
+            // --- Gestion du Panier ---
+            let cart = [];
+            const cartCount = document.getElementById('cart-count');
+            const cartButton = document.getElementById('cart-button');
+            const cartModal = document.getElementById('cart-modal');
+            const closeModalButton = document.getElementById('close-modal-button');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+
+            function updateCart() {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCount.textContent = totalItems;
+                cartCount.classList.add('updated');
+                setTimeout(() => cartCount.classList.remove('updated'), 200);
+                
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="text-gray-500">Votre panier est vide.</p>';
+                    cartTotal.textContent = '0 F CFA';
+                } else {
+                    cartItemsContainer.innerHTML = cart.map(item => {
+                        const product = products.find(p => p.id === item.id);
+                        return `
+                        <div class="flex justify-between items-center mb-4 pb-2 border-b">
+                            <div>
+                                <p class="font-semibold">${product.name}</p>
+                                <p class="text-sm text-gray-500">${item.quantity} x ${product.price.toLocaleString('fr-FR')} F CFA</p>
+                            </div>
+                            <p class="font-semibold">${(item.quantity * product.price).toLocaleString('fr-FR')} F CFA</p>
+                        </div>
+                        `;
+                    }).join('');
+                    
+                    const total = cart.reduce((sum, item) => {
+                        const product = products.find(p => p.id === item.id);
+                        return sum + (item.quantity * product.price);
+                    }, 0);
+                    cartTotal.textContent = `${total.toLocaleString('fr-FR')} F CFA`;
+                }
+            }
+
+            productList.addEventListener('click', (e) => {
+                if (e.target.classList.contains('add-to-cart')) {
+                    const productId = parseInt(e.target.dataset.productId);
+                    const existingItem = cart.find(item => item.id === productId);
+
+                    if (existingItem) {
+                        existingItem.quantity++;
+                    } else {
+                        cart.push({ id: productId, quantity: 1 });
+                    }
+                    updateCart();
+                }
+            });
+
+            // --- Gestion de la modale ---
+            cartButton.addEventListener('click', () => cartModal.style.display = 'block');
+            closeModalButton.addEventListener('click', () => cartModal.style.display = 'none');
+            window.addEventListener('click', (e) => {
+                if (e.target === cartModal) {
+                    cartModal.style.display = 'none';
+                }
+            });
+
+            // --- Menu Mobile ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // --- Newsletter Form ---
+            const newsletterForm = document.getElementById('newsletter-form');
+            const emailInput = document.getElementById('email-input');
+            const formMessage = document.getElementById('form-message');
+            
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if(emailInput.value && emailInput.checkValidity()) {
+                    formMessage.textContent = 'Merci pour votre inscription !';
+                    formMessage.style.color = 'green';
+                    emailInput.value = '';
+                } else {
+                    formMessage.textContent = 'Veuillez entrer une adresse e-mail valide.';
+                    formMessage.style.color = 'red';
+                }
+            });
+
+            updateCart(); // Initialiser le panier à 0
+        });
+    </script>
+</body>
+</html>
+
